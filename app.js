@@ -7,12 +7,13 @@
   $('synoptic').textContent = D.synoptic;
   $('overview').textContent = D.overview;
   $('impact').textContent = D.impact;
-  $('sourceNote').textContent = D.sourceNote + ' ' + D.rainProbNote;
-  $('agency').textContent = D.agency;
-  $('nextBulletin').textContent = D.nextBulletin;
   const placeSelect = $('placeSelect');
   D.places.forEach((p,i) => { const o=document.createElement('option'); o.value=i; o.textContent=p.name; placeSelect.appendChild(o); });
 
+  if (!window.echarts) {
+    ['tempChart','compareChart'].forEach(id => { const el=$(id); el.innerHTML='<p class="chart-error">Không tải được thư viện biểu đồ. Vui lòng tải lại trang khi có kết nối Internet.</p>'; });
+    return;
+  }
   const tempChart = echarts.init($('tempChart'));
   const compareChart = echarts.init($('compareChart'));
   const fmt = v => v === null || v === undefined ? '—' : `${v}°C`;
