@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f0e7"><meta name="description" content="Infographics tương tác dự báo thời tiết Thanh Hóa từ đêm 21/12 đến 31/12/2026, theo bản tin Đài Khí tượng Thủy văn tỉnh Thanh Hóa.">
+<title>Dự báo thời tiết Thanh Hóa 10 ngày | Infographics tương tác</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="data.js"></script>
+</head>
+<body>
+<div class="topline"><span>BÁO CHÍ DỮ LIỆU</span><span>THANH HÓA · 21—31.12.2026</span></div>
+<header class="hero wrap">
+  <div class="hero-kicker"><span class="dot"></span> BẢN TIN DỰ BÁO · 10 NGÀY</div>
+  <h1>Thanh Hóa<br><em>trong những ngày rét</em></h1>
+  <p class="hero-deck">Không khí lạnh tăng cường vào ngày 25–26/12. Trời rét, đêm và sáng rét đậm; có ngày rét hại. Cùng khám phá diễn biến nhiệt độ và thời tiết tại 27 điểm dự báo.</p>
+  <div class="hero-meta"><span>◷ Phát lúc 15h20 · 21/12/2026</span><span>◉ Nguồn: Đài KTTV tỉnh Thanh Hóa</span></div>
+  <div class="hero-stats">
+    <div><b>27</b><span>điểm dự báo</span></div><div><b>11</b><span>mốc thời gian</span></div><div><b>25–26/12</b><span>không khí lạnh tăng cường</span></div>
+  </div>
+</header>
+<main>
+<section class="wrap section intro-grid">
+  <div class="section-head"><span class="eyebrow">01 / TOÀN CẢNH</span><h2>Một đợt rét kéo dài</h2></div>
+  <div class="synopsis"><p id="synoptic" class="synoptic-lead"></p><p id="overview"></p><div class="cold-note"><span class="cold-icon">❄</span><div><b>Điểm cần lưu ý</b><p id="impact"></p></div></div></div>
+</section>
+<section class="wrap section">
+  <div class="section-head row-head"><div><span class="eyebrow">02 / DIỄN BIẾN NHIỆT ĐỘ</span><h2>Nhiệt độ qua từng ngày</h2><p class="section-sub">Chọn một điểm dự báo để xem đường biến thiên nhiệt độ thấp nhất và cao nhất.</p></div>
+    <label class="select-wrap">ĐIỂM DỰ BÁO<select id="placeSelect" aria-label="Chọn điểm dự báo"></select></label>
+  </div>
+  <div class="chart-card"><div class="chart-top"><div><b id="chartPlace">Hạc Thành</b><span> · Nhiệt độ dự báo (°C)</span></div><div class="legend"><span><i class="legend-low"></i>Thấp nhất</span><span><i class="legend-high"></i>Cao nhất</span></div></div><div id="tempChart" role="img" aria-label="Biểu đồ nhiệt độ thấp nhất và cao nhất theo ngày"></div><p class="chart-foot">Các khoảng trống là những trường nhiệt độ không được cung cấp riêng trong bản tin (đêm 21/12 chỉ có Tmin; ngày 22/12 chỉ có Tmax).</p></div>
+</section>
+<section class="wrap section">
+  <div class="section-head"><span class="eyebrow">03 / CHỌN MỐC THỜI GIAN</span><h2>Thời tiết từng ngày</h2><p class="section-sub">Chạm vào một mốc để cập nhật thông tin và bảng so sánh 27 điểm dự báo.</p></div>
+  <div id="dayRail" class="day-rail" aria-label="Chọn ngày dự báo"></div>
+  <div class="selected-day"><div><span class="eyebrow">ĐANG XEM</span><h3 id="selectedDate">Đêm 21/12</h3><p id="selectedWeather">Mây thay đổi đến nhiều mây</p></div><div class="selected-prob"><strong id="selectedProb">5%</strong><span>xác suất mưa<br>tại điểm đang chọn</span></div></div>
+</section>
+<section class="wrap section">
+  <div class="section-head row-head"><div><span class="eyebrow">04 / SO SÁNH ĐỊA PHƯƠNG</span><h2>Nhiệt độ tại 27 điểm dự báo</h2><p class="section-sub">Biểu đồ cập nhật theo ngày đã chọn. Chạm vào cột để xem chi tiết điểm dự báo.</p></div><div class="metric-toggle" role="group" aria-label="Chọn chỉ số"><button class="active" data-metric="max">Nhiệt độ cao nhất</button><button data-metric="min">Nhiệt độ thấp nhất</button></div></div>
+  <div class="chart-card"><div class="chart-top"><b id="compareTitle">Nhiệt độ cao nhất · Đêm 21/12</b><span class="small-muted">Đơn vị: °C</span></div><div id="compareChart" role="img" aria-label="Biểu đồ so sánh nhiệt độ tại các điểm dự báo"></div></div>
+  <div class="table-head"><b>Bảng số liệu chi tiết</b><span id="tableDate">Đêm 21/12</span></div>
+  <div class="table-scroll"><table><thead><tr><th>Điểm dự báo</th><th>Thấp nhất</th><th>Cao nhất</th><th>Xác suất mưa</th><th>Gió</th><th>Độ ẩm</th><th>Thời tiết</th></tr></thead><tbody id="dataRows"></tbody></table></div>
+</section>
+<section class="wrap section warning-section">
+  <div class="warning-mark">!</div><div><span class="eyebrow">05 / KHUYẾN CÁO</span><h2>Chủ động bảo vệ sức khỏe</h2><p>Đài Khí tượng Thủy văn lưu ý trời rét, rét đậm có thể ảnh hưởng đến sức khỏe, đặc biệt là người già và trẻ em. Người dân cần chủ động giữ ấm, nhất là vào đêm và sáng sớm.</p></div>
+</section>
+<section class="wrap section source-section"><div><span class="eyebrow">DỮ LIỆU & PHƯƠNG PHÁP</span><h2>Đọc đúng bản tin gốc</h2><p id="sourceNote"></p><p class="source-line"><b>Nguồn:</b> <span id="agency"></span> · Bản tin số DIEM-710/15h20/THOA, phát lúc 15h20 ngày 21/12/2026.</p><p class="source-line"><b>Bản tin tiếp theo:</b> <span id="nextBulletin"></span>.</p></div><div class="source-stamp">DỮ LIỆU<br><b>GỐC</b><span>21.12.2026</span></div></section>
+</main>
+<footer><div class="wrap footer-inner"><span>INFOGRAPHICS INTERACTIVE · THỜI TIẾT THANH HÓA</span><span>Thiết kế dữ liệu từ bản tin KTTV địa phương</span></div></footer>
+<script src="app.js"></script>
+</body></html>
